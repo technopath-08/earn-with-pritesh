@@ -1,0 +1,2959 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operator Workspace — Earn with Pritesh</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='10' fill='%23166534'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='800' font-size='18'>EP</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-smoke: #F7F7F5;
+      --bg-white: #FFFFFF;
+      --bg-subtle: #FAFAF8;
+      --border-hairline: #E4E4E0;
+      --ink-primary: #18181B;
+      --ink-secondary: #52525B;
+      --ink-muted: #71717A;
+      --forest: #166534;
+      --forest-hover: #14532D;
+      --forest-tint: #ECFDF5;
+      --burnt-orange: #EA580C;
+      --burnt-orange-hover: #C2410C;
+      --amber-tint: #FFF7ED;
+      --danger: #DC2626;
+      --danger-hover: #B91C1C;
+      --danger-tint: #FEF2F2;
+      --radius-sm: 8px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(22, 101, 52, 0.035) 0%, transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(234, 88, 12, 0.035) 0%, transparent 40%),
+        linear-gradient(180deg, #F8F7F3 0%, #F1EFE9 100%);
+      background-attachment: fixed;
+      color: var(--ink-primary);
+      line-height: 1.45;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      font-size: 14px;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Setup Banner */
+    .setup-banner {
+      background-color: var(--amber-tint);
+      border-bottom: 1px solid #FED7AA;
+      color: #9A3412;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.8125rem;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .setup-banner code {
+      background: rgba(234, 88, 12, 0.12);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+    }
+
+    /* Auth Gate */
+    .auth-gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background:
+        radial-gradient(ellipse 65% 55% at 50% 35%, rgba(22, 101, 52, 0.065) 0%, transparent 72%),
+        var(--bg-smoke);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.75rem;
+      box-shadow: 0 10px 28px rgba(24, 24, 27, 0.05);
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      text-decoration: none;
+      color: var(--ink-primary);
+    }
+
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: var(--forest);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .auth-card h1 {
+      font-size: 1.35rem;
+      margin-top: 1.25rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .auth-subtitle {
+      color: var(--ink-secondary);
+      font-size: 0.875rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .form-field {
+      margin-bottom: 0.95rem;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .input-control,
+    .select-control {
+      width: 100%;
+      height: 36px;
+      padding: 0 0.75rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      color: var(--ink-primary);
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .auth-card .input-control {
+      height: 40px;
+      font-size: 0.88rem;
+    }
+
+    .input-control:focus,
+    .select-control:focus {
+      outline: none;
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.1);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      height: 34px;
+      padding: 0 0.75rem;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--burnt-orange);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--burnt-orange-hover);
+    }
+
+    .btn-forest {
+      background-color: var(--forest);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .btn-forest:hover:not(:disabled) {
+      background-color: var(--forest-hover);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-white);
+      color: var(--ink-primary);
+      border-color: var(--border-hairline);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--bg-subtle);
+      border-color: #D4D4CE;
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--ink-secondary);
+      border-color: transparent;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background-color: rgba(24, 24, 27, 0.04);
+      color: var(--ink-primary);
+    }
+
+    .btn-public-site {
+      background-color: #EA580C;
+      color: #FFFFFF;
+      border: 1.5px solid #EA580C;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .btn-public-site:hover:not(:disabled) {
+      background-color: #C2410C;
+      border-color: #C2410C;
+      color: #FFFFFF;
+    }
+
+    .btn-icon {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 6px;
+      color: var(--ink-muted);
+      background: transparent;
+      border: 1px solid transparent;
+    }
+
+    .btn-icon:hover:not(:disabled) {
+      color: var(--danger);
+      background-color: var(--danger-tint);
+      border-color: #FECACA;
+    }
+
+    .btn-sm {
+      height: 30px;
+      padding: 0 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    .btn-block {
+      width: 100%;
+      height: 40px;
+      font-size: 0.9rem;
+    }
+
+    .status-banner {
+      margin-top: 0.85rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+
+    .status-error {
+      background-color: var(--danger-tint);
+      color: var(--danger-hover);
+      border: 1px solid #FECACA;
+    }
+
+    .status-success {
+      background-color: var(--forest-tint);
+      color: var(--forest);
+      border: 1px solid #BBF7D0;
+    }
+
+    .auth-footer-link {
+      display: inline-block;
+      margin-top: 1.15rem;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    .auth-footer-link:hover {
+      color: var(--forest);
+    }
+
+    /* Compact Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #FFFFFF 0%, #FAF9F5 55%, #F4F6F3 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #E5E3DC;
+      box-shadow: 0 1px 4px rgba(28, 25, 23, 0.03);
+    }
+
+    .topbar-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .topbar-divider {
+      width: 1px;
+      height: 18px;
+      background-color: #E7E5E4;
+    }
+
+    .user-email {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .admin-greeting {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #57534E;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: #EA580C;
+      color: #FFFFFF;
+      border: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease;
+    }
+
+    .mobile-menu-btn:hover {
+      background-color: #C2410C;
+    }
+
+    .mobile-menu-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.28);
+    }
+
+    .mobile-menu-card {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 1rem;
+      width: min(260px, calc(100vw - 2rem));
+      background-color: #FFFFFF;
+      border: 1px solid #E4E4E0;
+      border-radius: 12px;
+      box-shadow: 0 14px 32px -6px rgba(24, 24, 27, 0.16);
+      padding: 0.45rem;
+      z-index: 120;
+    }
+
+    .mobile-menu-card.open {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .mobile-menu-email {
+      padding: 0.45rem 0.65rem 0.55rem;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 0.2rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mobile-menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .mobile-menu-item+.mobile-menu-item {
+      border-top: 1px solid #F0EFEA;
+    }
+
+    .mobile-menu-item:hover {
+      background-color: var(--bg-smoke);
+    }
+
+    .mobile-menu-item--orange {
+      color: #EA580C;
+      font-weight: 600;
+    }
+
+    .mobile-menu-item--orange:hover {
+      background-color: #FFF7ED;
+    }
+
+    .mobile-menu-item--danger {
+      color: var(--danger);
+    }
+
+    .mobile-menu-item--danger:hover {
+      background-color: var(--danger-tint);
+    }
+
+    /* Workspace Shell */
+    .workspace {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .toast-bar {
+      padding: 0.6rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+
+    /* Segmented 4-Column Metric Strip */
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background-color: #FFFFFF;
+      border: 1px solid #E6E4DD;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 6px 16px rgba(28, 25, 23, 0.025);
+    }
+
+    .metric-cell {
+      padding: 0.9rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      border-right: 1px solid var(--border-hairline);
+    }
+
+    .metric-cell:last-child {
+      border-right: none;
+    }
+
+    .metric-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .metric-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .metric-value {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink-primary);
+    }
+
+    .metric-value--orange {
+      color: var(--burnt-orange);
+    }
+
+    .metric-value--forest {
+      color: var(--forest);
+    }
+
+    .metric-sub {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    /* Underline Workspace Tabs */
+    .workspace-tabs {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      border-bottom: 1px solid var(--border-hairline);
+      overflow-x: auto;
+      overflow-y: visible;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .workspace-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 0.1rem;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.14s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .tab-btn.active {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background-color: var(--forest);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .tab-count {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background-color: rgba(24, 24, 27, 0.06);
+      color: var(--ink-secondary);
+    }
+
+    .tab-btn.active .tab-count {
+      background-color: var(--forest-tint);
+      color: var(--forest);
+    }
+
+    .tab-count--orange {
+      background-color: var(--amber-tint) !important;
+      color: var(--burnt-orange) !important;
+    }
+
+    /* Unified Surface Panels */
+    .surface-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E6E4DD;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 6px 16px rgba(28, 25, 23, 0.025);
+    }
+
+    .toolbar-bar {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      background-color: var(--bg-white);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .search-box {
+      min-width: 270px;
+      flex: 1 1 270px;
+      max-width: 340px;
+    }
+
+    /* Custom Neutral Dropdowns (Profession Filter & Row Status) */
+    .custom-dd {
+      position: relative;
+      display: inline-block;
+    }
+
+    .custom-dd--profession {
+      min-width: 190px;
+    }
+
+    .custom-dd-trigger {
+      width: 100%;
+      height: 36px;
+      padding: 0 0.75rem;
+      background-color: #FFFFFF;
+      color: #18181B;
+      border: 1px solid #E2E0D8;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .custom-dd-trigger--sm {
+      height: 30px;
+      padding: 0 0.6rem;
+      font-size: 0.76rem;
+      font-weight: 500;
+      min-width: 118px;
+    }
+
+    .custom-dd-trigger:hover:not(:disabled) {
+      border-color: #D4D4CE;
+    }
+
+    .custom-dd-trigger:focus-visible,
+    .custom-dd-trigger[aria-expanded="true"] {
+      outline: none;
+      border-color: #166534;
+      box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.12);
+    }
+
+    .custom-dd-trigger:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Emerald label on profession trigger — always, no green box */
+    .custom-dd-trigger--filtered {
+      color: #166534;
+      font-weight: 600;
+      border-color: #E2E0D8;
+      background: #FFFFFF;
+    }
+
+    .custom-dd-trigger--filtered .custom-dd-label {
+      color: #166534;
+      font-weight: 600;
+    }
+
+    /* Always show profession label in emerald */
+    #professionLabel {
+      color: #166534;
+      font-weight: 600;
+    }
+
+    .custom-dd-label-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+
+    .custom-dd-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .custom-dd-chevron {
+      width: 13px;
+      height: 13px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      transition: transform 0.16s ease;
+    }
+
+    .custom-dd-trigger[aria-expanded="true"] .custom-dd-chevron {
+      transform: rotate(180deg);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .status-dot--New {
+      background-color: #EA580C;
+    }
+
+    .status-dot--Contacted {
+      background-color: #2563EB;
+    }
+
+    .status-dot--Mentored {
+      background-color: #166534;
+    }
+
+    .status-dot--Archived {
+      background-color: #71717A;
+    }
+
+    .floating-popover {
+      display: none;
+      position: fixed;
+      z-index: 250;
+      background-color: #FFFFFF;
+      border: 1px solid #E4E4E0;
+      border-radius: 10px;
+      box-shadow: 0 10px 24px -4px rgba(24, 24, 27, 0.12);
+      padding: 0.3rem;
+      min-width: 158px;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    .floating-popover.open {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .popover-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.42rem 0.6rem;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: #18181B;
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .popover-option:hover,
+    .popover-option.is-active {
+      background-color: #ECFDF5;
+      color: #166534;
+    }
+
+    .popover-option.is-active {
+      font-weight: 600;
+    }
+
+    .popover-option-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+
+    .popover-check {
+      width: 13px;
+      height: 13px;
+      opacity: 0;
+      flex-shrink: 0;
+    }
+
+    .popover-option[aria-selected="true"] .popover-check {
+      opacity: 1;
+    }
+
+    /* Neutral Status Popover Options (Colored Dots Only) */
+    .popover-option--status {
+      background-color: transparent;
+      color: #18181B;
+      font-weight: 500;
+    }
+
+    .popover-option--status:hover,
+    .popover-option--status[aria-selected="true"] {
+      background-color: #F7F7F5;
+      color: #18181B;
+    }
+
+    .popover-option--status[aria-selected="true"] {
+      font-weight: 600;
+    }
+
+    .popover-option--status .popover-check {
+      color: #166534;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background-color: #F4F3EF;
+      border: 1px solid #E6E4DD;
+      padding: 3px;
+      border-radius: 8px;
+      flex-wrap: nowrap;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .pill-group::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-btn {
+      height: 26px;
+      padding: 0 0.65rem;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: #C2410C;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .pill-btn:hover {
+      color: #EA580C;
+      background: transparent;
+    }
+
+    .pill-btn.active {
+      background-color: #FFFFFF;
+      color: #EA580C;
+      font-weight: 700;
+      border: 1px solid transparent;
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.06);
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .count-caption {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* Lead Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1020px;
+      font-size: 0.8125rem;
+    }
+
+    thead th {
+      background-color: var(--bg-subtle);
+      color: var(--ink-muted);
+      font-weight: 600;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 0.65rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--ink-primary);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: #FCFCFA;
+    }
+
+    .applicant-name {
+      font-weight: 600;
+      color: var(--ink-primary);
+      font-size: 0.84rem;
+    }
+
+    .sub-line {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
+    }
+
+    .wa-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      color: var(--forest);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.8125rem;
+    }
+
+    .wa-link:hover {
+      text-decoration: underline;
+    }
+
+    .email-link {
+      display: inline-block;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 0.76rem;
+      margin-top: 0.15rem;
+    }
+
+    .email-link:hover {
+      color: var(--ink-primary);
+      text-decoration: underline;
+    }
+
+    .prof-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      background-color: var(--bg-smoke);
+      border: 1px solid var(--border-hairline);
+      padding: 0.14rem 0.5rem;
+      border-radius: 6px;
+      margin-bottom: 0.3rem;
+    }
+
+    .goal-wrap {
+      max-width: 260px;
+    }
+
+    .goal-text {
+      color: var(--ink-secondary);
+      font-size: 0.79rem;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .goal-text--muted {
+      color: #71717A;
+    }
+
+    .goal-text--clamped {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .goal-toggle {
+      margin-top: 0.2rem;
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--forest);
+      cursor: pointer;
+    }
+
+    .goal-toggle:hover {
+      text-decoration: underline;
+    }
+
+    .note-cell {
+      min-width: 190px;
+      max-width: 240px;
+    }
+
+    .note-input {
+      width: 100%;
+      height: 30px;
+      padding: 0 0.55rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+      color: var(--ink-primary);
+      background-color: var(--bg-subtle);
+      border: 1px solid transparent;
+      border-radius: 6px;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .note-input::placeholder {
+      color: #A1A1AA;
+    }
+
+    .note-input:hover {
+      border-color: var(--border-hairline);
+      background-color: var(--bg-white);
+    }
+
+    .note-input:focus {
+      outline: none;
+      background-color: var(--bg-white);
+      border-color: var(--forest);
+      box-shadow: 0 0 0 2px rgba(22, 101, 52, 0.1);
+    }
+
+    .note-state {
+      display: block;
+      font-size: 0.7rem;
+      min-height: 14px;
+      margin-top: 0.15rem;
+      color: var(--ink-muted);
+    }
+
+    .note-state--saved {
+      color: var(--forest);
+    }
+
+    .note-state--error {
+      color: var(--danger);
+    }
+
+    .status-actions-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.75rem 1rem;
+      color: var(--ink-muted);
+      font-size: 0.875rem;
+    }
+
+    /* Story Moderation Tab */
+    .story-queue {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .story-row {
+      padding: 1rem 1.15rem;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .story-row:last-child {
+      border-bottom: none;
+    }
+
+    .story-row:hover {
+      background-color: #FCFCFA;
+    }
+
+    .story-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .story-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+
+    .story-author {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--ink-primary);
+    }
+
+    .story-role {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+    }
+
+    .story-date {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: transparent;
+      border: none;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    .badge-pending {
+      color: #EA580C;
+    }
+
+    .badge-approved {
+      color: #166534;
+    }
+
+    .badge-rejected {
+      color: #DC2626;
+    }
+
+    .story-quote {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    .story-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    /* Flat typographic action links */
+    .action-link {
+      background: transparent;
+      border: none;
+      padding: 0 0.25rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: color 0.14s ease, text-decoration 0.14s ease;
+    }
+
+    .action-link--approve {
+      color: #166534;
+    }
+
+    .action-link--approve:hover {
+      color: #14532D;
+      text-decoration: underline;
+    }
+
+    .action-link--reject {
+      color: #B91C1C;
+    }
+
+    .action-link--reject:hover {
+      color: #991B1B;
+      text-decoration: underline;
+    }
+
+    /* Cohort Analytics Tab */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .chart-panel {
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .chart-head {
+      margin-bottom: 0.9rem;
+    }
+
+    .chart-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .chart-subtitle {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 260px;
+      width: 100%;
+    }
+
+    @media (max-width: 960px) {
+      .metric-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .metric-cell:nth-child(2n) {
+        border-right: none;
+      }
+
+      .metric-cell:nth-child(-n+2) {
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .analytics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-row {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .workspace {
+        padding: 1rem 1rem 2.5rem;
+      }
+
+      .topbar-inner {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      .topbar-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 0.75rem;
+        min-height: 54px;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+      }
+
+      .topbar-divider,
+      .user-email,
+      .topbar-actions {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      /* Crisp 2x2 Metric Strip on Mobile */
+      .metric-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .metric-cell {
+        min-width: 0;
+        padding: 0.75rem 0.85rem;
+      }
+
+      .metric-cell:nth-child(2n) {
+        border-right: none;
+      }
+
+      .metric-cell:nth-child(-n+2) {
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .metric-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.15rem;
+      }
+
+      .metric-value {
+        font-size: 1.35rem;
+      }
+
+      /* Horizontal Tabs & Full-Width Filters */
+      .workspace-tabs {
+        gap: 1.15rem;
+      }
+
+      .toolbar-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.65rem;
+        padding: 0.85rem;
+      }
+
+      .toolbar-left {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+      }
+
+      .search-box,
+      .custom-dd--profession {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        flex: none;
+      }
+
+      .pill-group {
+        display: flex;
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+      }
+
+      .toolbar-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      /* Mobile Lead Cards (Zero Horizontal Overflow) */
+      .table-wrap {
+        overflow-x: visible;
+      }
+
+      table {
+        min-width: 0;
+        width: 100%;
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody {
+        display: block;
+        width: 100%;
+      }
+
+      #leadsTableBody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.6rem 0.75rem;
+        padding: 1rem;
+        border-bottom: 1px solid #E4E4E0;
+        background-color: var(--bg-white);
+      }
+
+      #leadsTableBody tr:last-child {
+        border-bottom: none;
+      }
+
+      #leadsTableBody tr.empty-row {
+        display: block;
+        padding: 0;
+      }
+
+      #leadsTableBody td {
+        display: block;
+        padding: 0;
+        border-bottom: none;
+        min-width: 0;
+      }
+
+      #leadsTableBody td.col-applicant {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      #leadsTableBody td.col-status {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: start;
+      }
+
+      #leadsTableBody td.col-profile {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+
+      #leadsTableBody td.col-contact {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem 0.9rem;
+      }
+
+      #leadsTableBody td.col-contact .contact-break {
+        display: none;
+      }
+
+      #leadsTableBody td.col-contact .email-link {
+        margin-top: 0;
+        word-break: break-all;
+      }
+
+      #leadsTableBody td.col-note {
+        grid-column: 1 / -1;
+        grid-row: 4;
+        min-width: 0;
+        max-width: none;
+        width: 100%;
+      }
+
+      .goal-wrap {
+        max-width: none;
+      }
+
+      .note-input {
+        height: 36px;
+        font-size: 0.84rem;
+      }
+    }
+
+    /* === Executive UI Polish Override === */
+
+    /* 1. High-Contrast Sub-Tabs: Muted Stone Inactive, Bold Burnt Orange Active */
+    .pill-btn {
+      color: #78716C !important;
+      font-weight: 500 !important;
+      background: transparent !important;
+      border: 1px solid transparent !important;
+      transition: color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease !important;
+    }
+
+    .pill-btn:hover {
+      color: #1C1917 !important;
+      background: transparent !important;
+    }
+
+    .pill-btn.active {
+      color: #EA580C !important;
+      font-weight: 700 !important;
+      background-color: #FFFFFF !important;
+      border: 1px solid #E6E4DD !important;
+      box-shadow: 0 1px 3px rgba(28, 25, 23, 0.08) !important;
+    }
+
+    /* 2. Remove Bordered Pill on Profession Label -> Clean Emerald Eyebrow */
+    .prof-badge {
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.05em !important;
+      text-transform: uppercase !important;
+      color: #166534 !important;
+      display: block !important;
+      margin-bottom: 0.25rem !important;
+    }
+
+    /* 3. Refined Mentor Note Input & Muted Destructive Delete Icon */
+    .note-input {
+      background-color: #F9F8F6 !important;
+      border: 1px solid #EAE7E0 !important;
+      border-radius: 6px !important;
+      padding: 0 0.65rem !important;
+      height: 32px !important;
+      font-size: 0.82rem !important;
+      color: #1C1917 !important;
+      transition: background-color 0.15s ease, border-color 0.15s ease !important;
+    }
+
+    .note-input:hover {
+      border-color: #D6D3CD !important;
+      background-color: #FFFFFF !important;
+    }
+
+    .note-input:focus {
+      background-color: #FFFFFF !important;
+      border-color: #166534 !important;
+      box-shadow: 0 0 0 2px rgba(22, 101, 52, 0.1) !important;
+      outline: none !important;
+    }
+
+    .btn-icon {
+      color: #A8A29E !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 6px !important;
+      transition: color 0.15s ease, background-color 0.15s ease !important;
+    }
+
+    .btn-icon:hover:not(:disabled) {
+      color: #DC2626 !important;
+      background-color: #FEF2F2 !important;
+      border: none !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="setupBanner" class="setup-banner hidden">
+    Supabase is not configured yet. Add your Project URL and Anon Key in
+    <code>src/scripts/supabase-client.js</code> and run <code>supabase/schema.sql</code> in Supabase SQL Editor.
+  </div>
+
+  <!-- Auth Gate -->
+  <section id="authGate" class="auth-gate" aria-label="Admin Sign In">
+    <div class="auth-card">
+      <div class="brand-lockup">
+        <span class="brand-badge">EP</span>
+        <span class="brand-title">Earn with Pritesh</span>
+      </div>
+      <h1>Operator Sign In</h1>
+      <p class="auth-subtitle">Sign in with your Supabase mentor account to access leads and stories.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="form-field">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" type="email" class="input-control" placeholder="pritesh@example.com"
+            autocomplete="email" required />
+        </div>
+        <div class="form-field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" class="input-control" placeholder="Enter your password"
+            autocomplete="current-password" required />
+        </div>
+        <button id="loginSubmitBtn" type="submit" class="btn btn-primary btn-block">Sign In to Workspace</button>
+      </form>
+
+      <div id="authStatus" class="status-banner status-error hidden" role="alert"></div>
+      <a class="auth-footer-link" href="index.html">← Public Site</a>
+    </div>
+  </section>
+
+  <!-- Authenticated Operator Workspace -->
+  <div id="dashboardView" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <a class="brand-lockup" href="index.html">
+            <span class="brand-badge">EP</span>
+            <span class="brand-title">Earn with Pritesh</span>
+          </a>
+          <span class="topbar-divider" aria-hidden="true"></span>
+          <span id="adminGreeting" class="admin-greeting"></span>
+        </div>
+        <div class="topbar-actions">
+          <button id="refreshAllBtn" type="button" class="btn btn-outline">Refresh</button>
+          <button id="signOutBtn" type="button" class="btn btn-outline">Sign Out</button>
+          <a href="index.html" class="btn btn-public-site">Public Site →</a>
+        </div>
+        <button id="mobileMenuBtn" type="button" class="mobile-menu-btn" aria-label="Open operator menu"
+          aria-expanded="false" aria-controls="mobileMenuCard">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="mobileMenuCard" class="mobile-menu-card" role="menu" aria-label="Operator actions">
+        <a href="index.html" class="mobile-menu-item mobile-menu-item--orange" role="menuitem">Public Site →</a>
+        <button id="mobileRefreshBtn" type="button" class="mobile-menu-item" role="menuitem">Refresh Data</button>
+        <button id="mobileSignOutBtn" type="button" class="mobile-menu-item mobile-menu-item--danger"
+          role="menuitem">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div id="dashboardToast" class="toast-bar hidden" role="status"></div>
+
+      <!-- Single Unified Segmented Metric Strip -->
+      <section class="metric-strip" aria-label="Pipeline Snapshot">
+        <div class="metric-cell">
+          <span class="metric-label">Total Leads</span>
+          <div class="metric-row">
+            <span id="kpiTotalLeads" class="metric-value tabular">0</span>
+            <span class="metric-sub">All applications</span>
+          </div>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">New / Uncontacted</span>
+          <div class="metric-row">
+            <span id="kpiNewLeads" class="metric-value metric-value--orange tabular">0</span>
+            <span class="metric-sub">Needs intro outreach</span>
+          </div>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">Mentored Conversion %</span>
+          <div class="metric-row">
+            <span id="kpiConversionRate" class="metric-value metric-value--forest tabular">0%</span>
+            <span id="kpiConversionMeta" class="metric-sub">0 mentored</span>
+          </div>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">Pending Stories</span>
+          <div class="metric-row">
+            <span id="kpiPendingStories" class="metric-value tabular">0</span>
+            <span id="kpiStoriesMeta" class="metric-sub">0 approved live</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clean Underline Workspace View Tabs -->
+      <nav class="workspace-tabs" aria-label="Workspace Sections" role="tablist">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab-target="leads">
+          <span>Lead Pipeline</span>
+          <span id="tabCountLeads" class="tab-count tabular">0</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="stories">
+          <span>Story Moderation</span>
+          <span id="tabCountStories" class="tab-count tabular">0</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="analytics">
+          <span>Cohort Analytics</span>
+        </button>
+      </nav>
+
+      <!-- Tab 1: Lead Pipeline -->
+      <section id="tabPanelLeads" class="surface-card" role="tabpanel" aria-label="Lead Pipeline">
+        <div class="toolbar-bar">
+          <div class="toolbar-left">
+            <input id="leadSearchInput" type="search" class="input-control search-box"
+              placeholder="Search name, city, phone, or email..." />
+            <div id="leadStatusPills" class="pill-group" role="group" aria-label="Filter leads by status">
+              <button type="button" class="pill-btn active" data-lead-status="All">All</button>
+              <button type="button" class="pill-btn" data-lead-status="New">New</button>
+              <button type="button" class="pill-btn" data-lead-status="Contacted">Contacted</button>
+              <button type="button" class="pill-btn" data-lead-status="Mentored">Mentored</button>
+              <button type="button" class="pill-btn" data-lead-status="Archived">Archived</button>
+            </div>
+            <div id="professionDropdown" class="custom-dd custom-dd--profession">
+              <button id="professionTrigger" type="button" class="custom-dd-trigger" aria-haspopup="listbox"
+                aria-expanded="false" aria-label="Filter by Profession">
+                <span class="custom-dd-label-wrap">
+                  <span id="professionLabel" class="custom-dd-label">All Professions</span>
+                </span>
+                <svg class="custom-dd-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="5 8 10 13 15 8"></polyline>
+                </svg>
+              </button>
+              <div id="professionMenu" class="floating-popover" role="listbox" aria-label="Profession options"></div>
+            </div>
+          </div>
+          <div class="toolbar-right">
+            <span id="leadCountSummary" class="count-caption tabular">0 leads</span>
+            <button id="exportCsvBtn" type="button" class="btn btn-outline">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Applicant</th>
+                <th>Contact</th>
+                <th>Profile &amp; Goal</th>
+                <th>Mentor Note</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 2: Story Moderation -->
+      <section id="tabPanelStories" class="surface-card hidden" role="tabpanel" aria-label="Story Moderation">
+        <div class="toolbar-bar">
+          <div class="toolbar-left">
+            <div id="storyFilterPills" class="pill-group" role="group" aria-label="Filter stories by status">
+              <button type="button" class="pill-btn active" data-story-filter="All">All</button>
+              <button type="button" class="pill-btn" data-story-filter="Pending">Pending</button>
+              <button type="button" class="pill-btn" data-story-filter="Approved">Approved</button>
+              <button type="button" class="pill-btn" data-story-filter="Rejected">Rejected</button>
+            </div>
+          </div>
+          <div class="toolbar-right">
+            <span id="storyCountSummary" class="count-caption tabular">0 stories</span>
+          </div>
+        </div>
+        <div id="storiesAdminList" class="story-queue"></div>
+      </section>
+
+      <!-- Tab 3: Cohort Analytics -->
+      <section id="tabPanelAnalytics" class="analytics-grid hidden" role="tabpanel" aria-label="Cohort Analytics">
+        <article class="chart-panel">
+          <div class="chart-head">
+            <h2 class="chart-title">Leads by Profession</h2>
+            <p class="chart-subtitle">Applicant breakdown across current backgrounds</p>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="professionChart"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-panel">
+          <div class="chart-head">
+            <h2 class="chart-title">Applicant Age Distribution</h2>
+            <p class="chart-subtitle">Cohort age groups (18+ verified)</p>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="ageChart"></canvas>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { supabase, isSupabaseConfigured } from "./scripts/supabase-client.js?v=2";
+
+    const state = {
+      leads: [],
+      stories: [],
+      activeTab: "leads",
+      leadStatusFilter: "All",
+      leadProfessionFilter: "All",
+      storyFilter: "All",
+      professionChart: null,
+      ageChart: null,
+      activePopover: null,
+    };
+
+    const setupBanner = document.getElementById("setupBanner");
+    const authGate = document.getElementById("authGate");
+    const dashboardView = document.getElementById("dashboardView");
+    const loginForm = document.getElementById("loginForm");
+    const loginEmail = document.getElementById("loginEmail");
+    const loginPassword = document.getElementById("loginPassword");
+    const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+    const authStatus = document.getElementById("authStatus");
+    const signedInEmail = document.getElementById("signedInEmail");
+    const adminGreeting = document.getElementById("adminGreeting");
+    const refreshAllBtn = document.getElementById("refreshAllBtn");
+    const signOutBtn = document.getElementById("signOutBtn");
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenuCard = document.getElementById("mobileMenuCard");
+    const mobileMenuEmail = document.getElementById("mobileMenuEmail");
+    const mobileRefreshBtn = document.getElementById("mobileRefreshBtn");
+    const mobileSignOutBtn = document.getElementById("mobileSignOutBtn");
+    const dashboardToast = document.getElementById("dashboardToast");
+
+    const kpiTotalLeads = document.getElementById("kpiTotalLeads");
+    const kpiNewLeads = document.getElementById("kpiNewLeads");
+    const kpiConversionRate = document.getElementById("kpiConversionRate");
+    const kpiConversionMeta = document.getElementById("kpiConversionMeta");
+    const kpiPendingStories = document.getElementById("kpiPendingStories");
+    const kpiStoriesMeta = document.getElementById("kpiStoriesMeta");
+
+    const tabButtons = Array.from(document.querySelectorAll("[data-tab-target]"));
+    const tabCountLeads = document.getElementById("tabCountLeads");
+    const tabCountStories = document.getElementById("tabCountStories");
+    const tabPanels = {
+      leads: document.getElementById("tabPanelLeads"),
+      stories: document.getElementById("tabPanelStories"),
+      analytics: document.getElementById("tabPanelAnalytics"),
+    };
+
+    const leadSearchInput = document.getElementById("leadSearchInput");
+    const leadStatusPills = document.getElementById("leadStatusPills");
+    const professionDropdown = document.getElementById("professionDropdown");
+    const professionTrigger = document.getElementById("professionTrigger");
+    const professionLabel = document.getElementById("professionLabel");
+    const professionMenu = document.getElementById("professionMenu");
+    const leadCountSummary = document.getElementById("leadCountSummary");
+    const leadsTableBody = document.getElementById("leadsTableBody");
+    const exportCsvBtn = document.getElementById("exportCsvBtn");
+
+    const storyFilterPills = document.getElementById("storyFilterPills");
+    const storyCountSummary = document.getElementById("storyCountSummary");
+    const storiesAdminList = document.getElementById("storiesAdminList");
+
+    const SVG_NS = "http://www.w3.org/2000/svg";
+
+    function createTrashIcon() {
+      const svg = document.createElementNS(SVG_NS, "svg");
+      svg.setAttribute("width", "14");
+      svg.setAttribute("height", "14");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      svg.setAttribute("aria-hidden", "true");
+
+      const paths = [
+        "M3 6h18",
+        "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6",
+        "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2",
+      ];
+      for (const d of paths) {
+        const path = document.createElementNS(SVG_NS, "path");
+        path.setAttribute("d", d);
+        svg.appendChild(path);
+      }
+      return svg;
+    }
+
+    function createWhatsAppIcon() {
+      const svg = document.createElementNS(SVG_NS, "svg");
+      svg.setAttribute("width", "13");
+      svg.setAttribute("height", "13");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      svg.setAttribute("aria-hidden", "true");
+
+      const path = document.createElementNS(SVG_NS, "path");
+      path.setAttribute(
+        "d",
+        "M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+      );
+      svg.appendChild(path);
+      return svg;
+    }
+
+    function formatDate(isoString) {
+      if (!isoString) return "—";
+      const parsed = new Date(isoString);
+      if (Number.isNaN(parsed.getTime())) return "—";
+      return parsed.toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      });
+    }
+
+    function showAuthError(message) {
+      authStatus.textContent = message;
+      authStatus.classList.remove("hidden");
+    }
+
+    function clearAuthError() {
+      authStatus.textContent = "";
+      authStatus.classList.add("hidden");
+    }
+
+    let toastTimer = null;
+    function showToast(message, isError = false) {
+      dashboardToast.textContent = message;
+      dashboardToast.className = "toast-bar " + (isError ? "status-error" : "status-success");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        dashboardToast.classList.add("hidden");
+      }, 4000);
+    }
+
+    function createEmptyMessageRow(colspan, message) {
+      const tr = document.createElement("tr");
+      tr.className = "empty-row";
+      const td = document.createElement("td");
+      td.colSpan = colspan;
+      td.className = "empty-state";
+      td.textContent = message;
+      tr.appendChild(td);
+      return tr;
+    }
+
+    function createEmptyBlock(message) {
+      const div = document.createElement("div");
+      div.className = "empty-state";
+      div.textContent = message;
+      return div;
+    }
+
+    function switchTab(targetTab) {
+      if (!tabPanels[targetTab]) return;
+      state.activeTab = targetTab;
+
+      for (const btn of tabButtons) {
+        const isTarget = btn.dataset.tabTarget === targetTab;
+        btn.classList.toggle("active", isTarget);
+        btn.setAttribute("aria-selected", String(isTarget));
+      }
+
+      for (const [key, panel] of Object.entries(tabPanels)) {
+        panel.classList.toggle("hidden", key !== targetTab);
+      }
+
+      if (targetTab === "analytics") {
+        requestAnimationFrame(() => renderCharts());
+      }
+    }
+
+    function renderMetrics() {
+      const total = state.leads.length;
+      const newCount = state.leads.filter((l) => l.status === "New").length;
+      const mentoredCount = state.leads.filter((l) => l.status === "Mentored").length;
+      const conversion = total > 0 ? Math.round((mentoredCount / total) * 100) : 0;
+
+      const pendingStories = state.stories.filter((s) => s.status === "Pending").length;
+      const approvedStories = state.stories.filter((s) => s.status === "Approved").length;
+
+      kpiTotalLeads.textContent = String(total);
+      kpiNewLeads.textContent = String(newCount);
+      kpiConversionRate.textContent = conversion + "%";
+      kpiConversionMeta.textContent = mentoredCount + " mentored";
+      kpiPendingStories.textContent = String(pendingStories);
+      kpiStoriesMeta.textContent = approvedStories + " approved live";
+
+      tabCountLeads.textContent = String(total);
+      tabCountStories.textContent = String(pendingStories > 0 ? pendingStories : state.stories.length);
+      tabCountStories.classList.toggle("tab-count--orange", pendingStories > 0);
+    }
+
+    function renderCharts() {
+      if (typeof window.Chart !== "function") return;
+      if (state.activeTab !== "analytics") return;
+
+      const professionCounts = new Map();
+      for (const lead of state.leads) {
+        const key = (lead.profession || "Other").trim() || "Other";
+        professionCounts.set(key, (professionCounts.get(key) || 0) + 1);
+      }
+
+      const profLabels = Array.from(professionCounts.keys());
+      const profValues = Array.from(professionCounts.values());
+
+      if (state.professionChart) {
+        state.professionChart.destroy();
+        state.professionChart = null;
+      }
+
+      const profCtx = document.getElementById("professionChart");
+      if (profCtx) {
+        state.professionChart = new window.Chart(profCtx, {
+          type: "bar",
+          data: {
+            labels: profLabels.length ? profLabels : ["No leads yet"],
+            datasets: [
+              {
+                label: "Applicants",
+                data: profValues.length ? profValues : [0],
+                backgroundColor: "#166534",
+                borderRadius: 6,
+                maxBarThickness: 42,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: "#F0F0EC" } },
+              x: { grid: { display: false } },
+            },
+          },
+        });
+      }
+
+      const ageBuckets = {
+        "18–24": 0,
+        "25–34": 0,
+        "35–44": 0,
+        "45+": 0,
+      };
+      for (const lead of state.leads) {
+        const rawAge = String(lead.age || "").trim();
+        if (!rawAge) continue;
+        const normalizedGroup = rawAge.replace("-", "–");
+        if (Object.prototype.hasOwnProperty.call(ageBuckets, normalizedGroup)) {
+          ageBuckets[normalizedGroup] += 1;
+          continue;
+        }
+        const numericAge = Number.parseInt(rawAge, 10);
+        if (Number.isNaN(numericAge) || numericAge < 18) continue;
+        if (numericAge <= 24) ageBuckets["18–24"] += 1;
+        else if (numericAge <= 34) ageBuckets["25–34"] += 1;
+        else if (numericAge <= 44) ageBuckets["35–44"] += 1;
+        else ageBuckets["45+"] += 1;
+      }
+
+      if (state.ageChart) {
+        state.ageChart.destroy();
+        state.ageChart = null;
+      }
+
+      const ageCtx = document.getElementById("ageChart");
+      if (ageCtx) {
+        state.ageChart = new window.Chart(ageCtx, {
+          type: "bar",
+          data: {
+            labels: Object.keys(ageBuckets),
+            datasets: [
+              {
+                label: "Applicants",
+                data: Object.values(ageBuckets),
+                backgroundColor: "#EA580C",
+                borderRadius: 6,
+                maxBarThickness: 46,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: "#F0F0EC" } },
+              x: { grid: { display: false } },
+            },
+          },
+        });
+      }
+    }
+
+    function createChevronIcon() {
+      const svg = document.createElementNS(SVG_NS, "svg");
+      svg.setAttribute("class", "custom-dd-chevron");
+      svg.setAttribute("viewBox", "0 0 20 20");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "1.9");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      svg.setAttribute("aria-hidden", "true");
+      const poly = document.createElementNS(SVG_NS, "polyline");
+      poly.setAttribute("points", "5 8 10 13 15 8");
+      svg.appendChild(poly);
+      return svg;
+    }
+
+    function createCheckIcon() {
+      const svg = document.createElementNS(SVG_NS, "svg");
+      svg.setAttribute("class", "popover-check");
+      svg.setAttribute("viewBox", "0 0 20 20");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2.2");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      svg.setAttribute("aria-hidden", "true");
+      const poly = document.createElementNS(SVG_NS, "polyline");
+      poly.setAttribute("points", "4 10.5 8 14.5 16 6.5");
+      svg.appendChild(poly);
+      return svg;
+    }
+
+    function closeActivePopover() {
+      if (!state.activePopover) return;
+      const { trigger, menu } = state.activePopover;
+      menu.classList.remove("open");
+      trigger.setAttribute("aria-expanded", "false");
+      state.activePopover = null;
+    }
+
+    function openFloatingPopover(trigger, menu, alignRight = false) {
+      const wasSame = state.activePopover && state.activePopover.menu === menu;
+      closeActivePopover();
+      if (wasSame) return;
+
+      menu.classList.add("open");
+      trigger.setAttribute("aria-expanded", "true");
+
+      const rect = trigger.getBoundingClientRect();
+      menu.style.minWidth = Math.max(rect.width, 158) + "px";
+      const menuRect = menu.getBoundingClientRect();
+
+      let top = rect.bottom + 6;
+      if (window.innerHeight - rect.bottom < menuRect.height + 12 && rect.top > menuRect.height + 12) {
+        top = rect.top - menuRect.height - 6;
+      }
+
+      let left = alignRight ? rect.right - menuRect.width : rect.left;
+      left = Math.max(8, Math.min(left, window.innerWidth - menuRect.width - 8));
+
+      menu.style.top = Math.round(top) + "px";
+      menu.style.left = Math.round(left) + "px";
+
+      state.activePopover = { trigger, menu };
+    }
+
+    function closeMobileMenu() {
+      if (!mobileMenuCard || !mobileMenuBtn) return;
+      mobileMenuCard.classList.remove("open");
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+    }
+
+    function populateProfessionFilter() {
+      const current = state.leadProfessionFilter || "All";
+      const professions = Array.from(
+        new Set(state.leads.map((l) => (l.profession || "").trim()).filter(Boolean))
+      ).sort((a, b) => a.localeCompare(b));
+
+      const nextValue = professions.includes(current) ? current : "All";
+      state.leadProfessionFilter = nextValue;
+      professionLabel.textContent = nextValue === "All" ? "All Professions" : nextValue;
+      // Visual state: show emerald when a specific profession is active
+      const trigger = document.getElementById("professionTrigger");
+      if (trigger) {
+        if (nextValue !== "All") {
+          trigger.classList.add("custom-dd-trigger--filtered");
+        } else {
+          trigger.classList.remove("custom-dd-trigger--filtered");
+        }
+      }
+
+      professionMenu.replaceChildren();
+      const options = [{ value: "All", label: "All Professions" }].concat(
+        professions.map((p) => ({ value: p, label: p }))
+      );
+
+      for (const item of options) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "popover-option" + (item.value === nextValue ? " is-active" : "");
+        btn.setAttribute("role", "option");
+        btn.setAttribute("aria-selected", String(item.value === nextValue));
+
+        const left = document.createElement("span");
+        left.className = "popover-option-left";
+        left.textContent = item.label;
+
+        btn.append(left, createCheckIcon());
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.leadProfessionFilter = item.value;
+          professionLabel.textContent = item.label;
+          closeActivePopover();
+          populateProfessionFilter();
+          renderLeadsTable();
+        });
+        professionMenu.appendChild(btn);
+      }
+    }
+
+    function getFilteredLeads() {
+      const query = (leadSearchInput.value || "").trim().toLowerCase();
+      const status = state.leadStatusFilter || "All";
+      const profession = state.leadProfessionFilter || "All";
+
+      return state.leads.filter((lead) => {
+        if (status !== "All" && lead.status !== status) return false;
+        if (profession !== "All" && (lead.profession || "") !== profession) return false;
+        if (!query) return true;
+
+        const haystack = [
+          lead.name,
+          lead.city,
+          lead.phone,
+          lead.email,
+          lead.profession,
+          lead.reason,
+          lead.notes,
+        ]
+          .map((v) => String(v || "").toLowerCase())
+          .join(" ");
+
+        return haystack.includes(query);
+      });
+    }
+
+    async function saveLeadNote(lead, noteInput, stateLabel) {
+      if (!supabase) return;
+      const nextNote = noteInput.value.trim();
+      const previousNote = String(lead.notes || "").trim();
+      if (nextNote === previousNote) return;
+
+      stateLabel.className = "note-state";
+      stateLabel.textContent = "Saving...";
+
+      try {
+        const { error } = await supabase
+          .from("leads")
+          .update({ notes: nextNote })
+          .eq("id", lead.id);
+
+        if (error) throw error;
+        lead.notes = nextNote;
+        stateLabel.className = "note-state note-state--saved";
+        stateLabel.textContent = "Saved";
+        setTimeout(() => {
+          if (stateLabel.textContent === "Saved") stateLabel.textContent = "";
+        }, 2000);
+      } catch (err) {
+        stateLabel.className = "note-state note-state--error";
+        stateLabel.textContent = "Save failed";
+        showToast("Could not save note: " + (err.message || "Unknown error"), true);
+      }
+    }
+
+    async function updateLeadStatus(leadId, newStatus, triggerBtn, dotEl, labelEl) {
+      if (!supabase) return;
+      triggerBtn.disabled = true;
+
+      try {
+        const { error } = await supabase
+          .from("leads")
+          .update({ status: newStatus })
+          .eq("id", leadId);
+
+        if (error) throw error;
+
+        const target = state.leads.find((l) => l.id === leadId);
+        if (target) target.status = newStatus;
+
+        dotEl.className = "status-dot status-dot--" + newStatus;
+        labelEl.textContent = newStatus;
+        renderMetrics();
+        renderLeadsTable();
+        showToast("Status updated to " + newStatus + ".");
+      } catch (err) {
+        showToast("Failed to update status: " + (err.message || "Unknown error"), true);
+        renderLeadsTable();
+      } finally {
+        triggerBtn.disabled = false;
+      }
+    }
+
+    async function deleteLead(leadId, leadName) {
+      if (!supabase) return;
+      if (!window.confirm("Delete lead for \"" + (leadName || "this applicant") + "\"? This cannot be undone.")) {
+        return;
+      }
+
+      try {
+        const { error } = await supabase.from("leads").delete().eq("id", leadId);
+        if (error) throw error;
+
+        state.leads = state.leads.filter((l) => l.id !== leadId);
+        populateProfessionFilter();
+        renderMetrics();
+        renderCharts();
+        renderLeadsTable();
+        showToast("Lead deleted.");
+      } catch (err) {
+        showToast("Could not delete lead: " + (err.message || "Unknown error"), true);
+      }
+    }
+
+    function buildWhatsAppUrl(phone, name) {
+      const digits = String(phone || "").replace(/\D/g, "");
+      if (digits.length < 10) return null;
+      const waDigits = digits.length === 10 ? "91" + digits : digits;
+      const firstName = String(name || "").trim().split(/\s+/)[0] || "there";
+      const greeting =
+        "Hi " +
+        firstName +
+        ", this is Pritesh from Earn with Pritesh. Thanks for applying for the free mentorship—when works best for a quick 10-minute intro call?";
+      return "https://wa.me/" + waDigits + "?text=" + encodeURIComponent(greeting);
+    }
+
+    function renderLeadsTable() {
+      const filtered = getFilteredLeads();
+      leadCountSummary.textContent =
+        filtered.length + " of " + state.leads.length + " lead" + (state.leads.length === 1 ? "" : "s");
+
+      leadsTableBody.replaceChildren();
+
+      if (!filtered.length) {
+        leadsTableBody.appendChild(createEmptyMessageRow(5, "No leads match the current filters."));
+        return;
+      }
+
+      const statuses = ["New", "Contacted", "Mentored", "Archived"];
+
+      for (const lead of filtered) {
+        const tr = document.createElement("tr");
+
+        // Column 1: Applicant (name + city/age + applied date)
+        const tdApplicant = document.createElement("td");
+        tdApplicant.className = "col-applicant";
+        const nameEl = document.createElement("div");
+        nameEl.className = "applicant-name";
+        nameEl.textContent = lead.name || "Applicant";
+
+        const metaParts = [];
+        if (lead.city) metaParts.push(lead.city);
+        if (lead.age) metaParts.push("Age " + lead.age);
+        metaParts.push("Applied " + formatDate(lead.created_at));
+        const subMeta = document.createElement("div");
+        subMeta.className = "sub-line tabular";
+        subMeta.textContent = metaParts.join(" · ");
+
+        tdApplicant.append(nameEl, subMeta);
+
+        // Column 2: Contact (WhatsApp link + email)
+        const tdContact = document.createElement("td");
+        tdContact.className = "col-contact";
+        const waUrl = buildWhatsAppUrl(lead.phone, lead.name);
+        if (waUrl) {
+          const waLink = document.createElement("a");
+          waLink.href = waUrl;
+          waLink.target = "_blank";
+          waLink.rel = "noopener noreferrer";
+          waLink.className = "wa-link tabular";
+          waLink.title = "Open pre-filled WhatsApp chat";
+          const waText = document.createElement("span");
+          waText.textContent = lead.phone || "WhatsApp";
+          waLink.append(createWhatsAppIcon(), waText);
+          tdContact.appendChild(waLink);
+        } else {
+          const phoneSpan = document.createElement("div");
+          phoneSpan.className = "tabular";
+          phoneSpan.textContent = lead.phone || "—";
+          tdContact.appendChild(phoneSpan);
+        }
+
+        if (lead.email) {
+          const br = document.createElement("br");
+          br.className = "contact-break";
+          const emailLink = document.createElement("a");
+          emailLink.href = "mailto:" + lead.email;
+          emailLink.className = "email-link";
+          emailLink.textContent = lead.email;
+          tdContact.append(br, emailLink);
+        }
+
+        // Column 3: Profile & Goal (profession badge + expandable goal text)
+        const tdProfile = document.createElement("td");
+        tdProfile.className = "col-profile";
+        const profBadge = document.createElement("span");
+        profBadge.className = "prof-badge";
+        profBadge.textContent = lead.profession || "Unspecified";
+
+        const goalWrap = document.createElement("div");
+        goalWrap.className = "goal-wrap";
+
+        const rawReason = String(lead.reason || "").trim();
+        const reasonStr = rawReason || "N/A";
+        const goalText = document.createElement("p");
+        goalText.className = !rawReason
+          ? "goal-text goal-text--muted"
+          : reasonStr.length > 90
+            ? "goal-text goal-text--clamped"
+            : "goal-text";
+        goalText.textContent = reasonStr;
+        goalWrap.appendChild(goalText);
+
+        if (rawReason.length > 90) {
+          const toggleBtn = document.createElement("button");
+          toggleBtn.type = "button";
+          toggleBtn.className = "goal-toggle";
+          toggleBtn.textContent = "Show more";
+          toggleBtn.addEventListener("click", () => {
+            const isClamped = goalText.classList.toggle("goal-text--clamped");
+            toggleBtn.textContent = isClamped ? "Show more" : "Show less";
+          });
+          goalWrap.appendChild(toggleBtn);
+        }
+
+        tdProfile.append(profBadge, goalWrap);
+
+        // Column 4: Inline Mentor Note (auto-saves on blur)
+        const tdNote = document.createElement("td");
+        tdNote.className = "note-cell col-note";
+
+        const noteInput = document.createElement("input");
+        noteInput.type = "text";
+        noteInput.className = "note-input";
+        noteInput.placeholder = "Add mentor note...";
+        noteInput.value = lead.notes || "";
+        noteInput.setAttribute("aria-label", "Mentor note for " + (lead.name || "applicant"));
+
+        const noteState = document.createElement("span");
+        noteState.className = "note-state";
+
+        noteInput.addEventListener("blur", () => saveLeadNote(lead, noteInput, noteState));
+        noteInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            noteInput.blur();
+          }
+        });
+
+        tdNote.append(noteInput, noteState);
+
+        // Column 5: Custom Neutral Status Dropdown + Delete Icon Button
+        const tdStatus = document.createElement("td");
+        tdStatus.className = "col-status";
+        const statusWrap = document.createElement("div");
+        statusWrap.className = "status-actions-cell";
+
+        const currentStatus = statuses.includes(lead.status) ? lead.status : "New";
+
+        const statusDd = document.createElement("div");
+        statusDd.className = "custom-dd";
+
+        const statusTrigger = document.createElement("button");
+        statusTrigger.type = "button";
+        statusTrigger.className = "custom-dd-trigger custom-dd-trigger--sm";
+        statusTrigger.setAttribute("aria-haspopup", "listbox");
+        statusTrigger.setAttribute("aria-expanded", "false");
+        statusTrigger.setAttribute("aria-label", "Status for " + (lead.name || "applicant") + ": " + currentStatus);
+
+        const triggerLeft = document.createElement("span");
+        triggerLeft.className = "custom-dd-label-wrap";
+
+        const statusDot = document.createElement("span");
+        statusDot.className = "status-dot status-dot--" + currentStatus;
+        statusDot.setAttribute("aria-hidden", "true");
+
+        const statusLabel = document.createElement("span");
+        statusLabel.className = "custom-dd-label";
+        statusLabel.textContent = currentStatus;
+
+        triggerLeft.append(statusDot, statusLabel);
+        statusTrigger.append(triggerLeft, createChevronIcon());
+
+        const statusMenu = document.createElement("div");
+        statusMenu.className = "floating-popover";
+        statusMenu.setAttribute("role", "listbox");
+        statusMenu.setAttribute("aria-label", "Select status");
+
+        for (const statusOption of statuses) {
+          const optBtn = document.createElement("button");
+          optBtn.type = "button";
+          optBtn.className = "popover-option popover-option--status";
+          optBtn.setAttribute("role", "option");
+          optBtn.setAttribute("aria-selected", String(statusOption === currentStatus));
+
+          const optLeft = document.createElement("span");
+          optLeft.className = "popover-option-left";
+          const optDot = document.createElement("span");
+          optDot.className = "status-dot status-dot--" + statusOption;
+          optDot.setAttribute("aria-hidden", "true");
+          const optText = document.createElement("span");
+          optText.textContent = statusOption;
+          optLeft.append(optDot, optText);
+
+          optBtn.append(optLeft, createCheckIcon());
+          optBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            closeActivePopover();
+            if (statusOption !== currentStatus) {
+              updateLeadStatus(lead.id, statusOption, statusTrigger, statusDot, statusLabel);
+            }
+          });
+          statusMenu.appendChild(optBtn);
+        }
+
+        statusTrigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          closeMobileMenu();
+          openFloatingPopover(statusTrigger, statusMenu, true);
+        });
+
+        statusDd.append(statusTrigger, statusMenu);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-icon";
+        delBtn.title = "Delete lead";
+        delBtn.setAttribute("aria-label", "Delete lead for " + (lead.name || "applicant"));
+        delBtn.appendChild(createTrashIcon());
+        delBtn.addEventListener("click", () => deleteLead(lead.id, lead.name));
+
+        statusWrap.append(statusDd, delBtn);
+        tdStatus.appendChild(statusWrap);
+
+        tr.append(tdApplicant, tdContact, tdProfile, tdNote, tdStatus);
+        leadsTableBody.appendChild(tr);
+      }
+    }
+
+    function escapeCsvCell(value) {
+      const str = String(value ?? "");
+      return '"' + str.replaceAll('"', '""') + '"';
+    }
+
+    function exportFilteredLeadsCsv() {
+      const rows = getFilteredLeads();
+      if (!rows.length) {
+        showToast("No filtered leads to export.", true);
+        return;
+      }
+
+      const headers = [
+        "Name",
+        "Age",
+        "City",
+        "Phone",
+        "Email",
+        "Profession",
+        "Status",
+        "Goal / Reason",
+        "Mentor Notes",
+        "Created At",
+      ];
+      const lines = [headers.map(escapeCsvCell).join(",")];
+
+      for (const lead of rows) {
+        lines.push(
+          [
+            lead.name,
+            lead.age,
+            lead.city,
+            lead.phone,
+            lead.email,
+            lead.profession,
+            lead.status,
+            lead.reason,
+            lead.notes,
+            lead.created_at,
+          ]
+            .map(escapeCsvCell)
+            .join(",")
+        );
+      }
+
+      const blob = new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "earn-with-pritesh-leads-" + new Date().toISOString().slice(0, 10) + ".csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      showToast("Exported " + rows.length + " lead(s) to CSV.");
+    }
+
+    async function moderateStory(storyId, newStatus) {
+      if (!supabase) return;
+      try {
+        const { error } = await supabase
+          .from("testimonials")
+          .update({ status: newStatus })
+          .eq("id", storyId);
+
+        if (error) throw error;
+
+        const target = state.stories.find((s) => s.id === storyId);
+        if (target) target.status = newStatus;
+
+        renderMetrics();
+        renderStories();
+        showToast("Story marked as " + newStatus + ".");
+      } catch (err) {
+        showToast("Failed to update story: " + (err.message || "Unknown error"), true);
+      }
+    }
+
+    async function deleteStory(storyId, authorName) {
+      if (!supabase) return;
+      if (!window.confirm("Delete story by \"" + (authorName || "this member") + "\"?")) return;
+
+      try {
+        const { error } = await supabase.from("testimonials").delete().eq("id", storyId);
+        if (error) throw error;
+
+        state.stories = state.stories.filter((s) => s.id !== storyId);
+        renderMetrics();
+        renderStories();
+        showToast("Story deleted.");
+      } catch (err) {
+        showToast("Failed to delete story: " + (err.message || "Unknown error"), true);
+      }
+    }
+
+    function renderStories() {
+      const filtered = state.stories.filter(
+        (s) => state.storyFilter === "All" || s.status === state.storyFilter
+      );
+
+      storyCountSummary.textContent =
+        filtered.length + " of " + state.stories.length + " stor" + (state.stories.length === 1 ? "y" : "ies");
+
+      storiesAdminList.replaceChildren();
+
+      if (!filtered.length) {
+        storiesAdminList.appendChild(createEmptyBlock("No stories in this queue."));
+        return;
+      }
+
+      for (const story of filtered) {
+        const row = document.createElement("article");
+        row.className = "story-row";
+
+        const content = document.createElement("div");
+        content.className = "story-content";
+
+        const metaLine = document.createElement("div");
+        metaLine.className = "story-meta-line";
+
+        const author = document.createElement("span");
+        author.className = "story-author";
+        author.textContent = story.name || "Community Member";
+        metaLine.appendChild(author);
+
+        if (story.role) {
+          const role = document.createElement("span");
+          role.className = "story-role";
+          role.textContent = "· " + story.role;
+          metaLine.appendChild(role);
+        }
+
+        const badge = document.createElement("span");
+        const statusValue = story.status || "Pending";
+        badge.className =
+          "badge " +
+          (statusValue === "Approved"
+            ? "badge-approved"
+            : statusValue === "Rejected"
+              ? "badge-rejected"
+              : "badge-pending");
+        badge.textContent = statusValue;
+        metaLine.appendChild(badge);
+
+        const dateEl = document.createElement("span");
+        dateEl.className = "story-date tabular";
+        dateEl.textContent = formatDate(story.created_at);
+        metaLine.appendChild(dateEl);
+
+        const comment = document.createElement("p");
+        comment.className = "story-quote";
+        comment.textContent = story.comment || "";
+
+        content.append(metaLine, comment);
+
+        const actions = document.createElement("div");
+        actions.className = "story-actions";
+
+        if (statusValue !== "Approved") {
+          const approveBtn = document.createElement("button");
+          approveBtn.type = "button";
+          approveBtn.className = "action-link action-link--approve";
+          approveBtn.textContent = "Approve";
+          approveBtn.addEventListener("click", () => moderateStory(story.id, "Approved"));
+          actions.appendChild(approveBtn);
+        }
+
+        if (statusValue !== "Rejected") {
+          const rejectBtn = document.createElement("button");
+          rejectBtn.type = "button";
+          rejectBtn.className = "action-link action-link--reject";
+          rejectBtn.textContent = "Reject";
+          rejectBtn.addEventListener("click", () => moderateStory(story.id, "Rejected"));
+          actions.appendChild(rejectBtn);
+        }
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-icon";
+        delBtn.title = "Delete story";
+        delBtn.setAttribute("aria-label", "Delete story by " + (story.name || "member"));
+        delBtn.appendChild(createTrashIcon());
+        delBtn.addEventListener("click", () => deleteStory(story.id, story.name));
+        actions.appendChild(delBtn);
+
+        row.append(content, actions);
+        storiesAdminList.appendChild(row);
+      }
+    }
+
+    async function loadDashboardData() {
+      if (!supabase) return;
+      refreshAllBtn.disabled = true;
+      refreshAllBtn.textContent = "Refreshing...";
+
+      try {
+        const [leadsRes, storiesRes] = await Promise.all([
+          supabase.from("leads").select("*").order("created_at", { ascending: false }),
+          supabase.from("testimonials").select("*").order("created_at", { ascending: false }),
+        ]);
+
+        if (leadsRes.error) throw leadsRes.error;
+        if (storiesRes.error) throw storiesRes.error;
+
+        state.leads = leadsRes.data || [];
+        state.stories = storiesRes.data || [];
+
+        populateProfessionFilter();
+        renderMetrics();
+        renderLeadsTable();
+        renderStories();
+        renderCharts();
+      } catch (err) {
+        showToast("Error loading CRM data: " + (err.message || "Unknown error"), true);
+      } finally {
+        refreshAllBtn.disabled = false;
+        refreshAllBtn.textContent = "Refresh";
+      }
+    }
+
+    function getGreeting() {
+      const h = new Date().getHours();
+      if (h >= 5 && h < 12) return "Good morning, Pritesh";
+      if (h >= 12 && h < 17) return "Good afternoon, Pritesh";
+      if (h >= 17 && h < 22) return "Good evening, Pritesh";
+      return "Working late, Pritesh";
+    }
+
+    function showSignedInState(session) {
+      authGate.classList.add("hidden");
+      dashboardView.classList.remove("hidden");
+      const userEmail = session?.user?.email || "";
+      if (signedInEmail) signedInEmail.textContent = userEmail;
+      if (adminGreeting) adminGreeting.textContent = getGreeting();
+      if (mobileMenuEmail) mobileMenuEmail.textContent = userEmail;
+      loadDashboardData();
+    }
+
+    function showSignedOutState() {
+      closeActivePopover();
+      closeMobileMenu();
+      dashboardView.classList.add("hidden");
+      authGate.classList.remove("hidden");
+      if (signedInEmail) signedInEmail.textContent = "";
+      if (adminGreeting) adminGreeting.textContent = "";
+      if (mobileMenuEmail) mobileMenuEmail.textContent = "";
+    }
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearAuthError();
+
+      if (!isSupabaseConfigured() || !supabase) {
+        showAuthError("Supabase credentials are not configured in src/scripts/supabase-client.js.");
+        return;
+      }
+
+      const email = loginEmail.value.trim();
+      const password = loginPassword.value;
+      if (!email || !password) {
+        showAuthError("Enter both your email and password.");
+        return;
+      }
+
+      loginSubmitBtn.disabled = true;
+      loginSubmitBtn.textContent = "Signing in...";
+
+      try {
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        if (data?.session) {
+          loginForm.reset();
+          showSignedInState(data.session);
+        }
+      } catch (err) {
+        showAuthError(err.message || "Invalid email or password.");
+      } finally {
+        loginSubmitBtn.disabled = false;
+        loginSubmitBtn.textContent = "Sign In to Workspace";
+      }
+    });
+
+    const handleSignOut = async () => {
+      closeMobileMenu();
+      if (!supabase) return;
+      await supabase.auth.signOut();
+      showSignedOutState();
+    };
+
+    signOutBtn.addEventListener("click", handleSignOut);
+    mobileSignOutBtn?.addEventListener("click", handleSignOut);
+
+    refreshAllBtn.addEventListener("click", loadDashboardData);
+    mobileRefreshBtn?.addEventListener("click", () => {
+      closeMobileMenu();
+      loadDashboardData();
+    });
+
+    mobileMenuBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeActivePopover();
+      const willOpen = !mobileMenuCard.classList.contains("open");
+      mobileMenuCard.classList.toggle("open", willOpen);
+      mobileMenuBtn.setAttribute("aria-expanded", String(willOpen));
+    });
+
+    leadSearchInput.addEventListener("input", renderLeadsTable);
+    professionTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeMobileMenu();
+      openFloatingPopover(professionTrigger, professionMenu, false);
+    });
+    exportCsvBtn.addEventListener("click", exportFilteredLeadsCsv);
+
+    document.addEventListener("click", (e) => {
+      if (state.activePopover) {
+        const { trigger, menu } = state.activePopover;
+        if (!trigger.contains(e.target) && !menu.contains(e.target)) {
+          closeActivePopover();
+        }
+      }
+      if (
+        mobileMenuCard?.classList.contains("open") &&
+        !mobileMenuCard.contains(e.target) &&
+        !mobileMenuBtn?.contains(e.target)
+      ) {
+        closeMobileMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeActivePopover();
+        closeMobileMenu();
+      }
+    });
+
+    window.addEventListener(
+      "scroll",
+      (e) => {
+        if (state.activePopover && e.target !== state.activePopover.menu && !state.activePopover.menu.contains(e.target)) {
+          closeActivePopover();
+        }
+      },
+      true
+    );
+
+    window.addEventListener("resize", () => {
+      closeActivePopover();
+      if (window.innerWidth > 768) {
+        closeMobileMenu();
+      }
+    });
+
+    for (const btn of tabButtons) {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tabTarget));
+    }
+
+    leadStatusPills.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-lead-status]");
+      if (!btn) return;
+      state.leadStatusFilter = btn.dataset.leadStatus || "All";
+      leadStatusPills.querySelectorAll(".pill-btn").forEach((pill) => {
+        pill.classList.toggle("active", pill === btn);
+      });
+      renderLeadsTable();
+    });
+
+    storyFilterPills.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-story-filter]");
+      if (!btn) return;
+      state.storyFilter = btn.dataset.storyFilter || "All";
+      storyFilterPills.querySelectorAll(".pill-btn").forEach((pill) => {
+        pill.classList.toggle("active", pill === btn);
+      });
+      renderStories();
+    });
+
+    async function bootstrap() {
+      if (!isSupabaseConfigured() || !supabase) {
+        setupBanner.classList.remove("hidden");
+        showSignedOutState();
+        return;
+      }
+
+      try {
+        const { data, error } = await supabase.auth.getSession();
+        if (error) throw error;
+        if (data?.session) {
+          showSignedInState(data.session);
+        } else {
+          showSignedOutState();
+        }
+      } catch (err) {
+        showSignedOutState();
+        showAuthError("Unable to verify session: " + (err.message || "Unknown error"));
+      }
+
+      supabase.auth.onAuthStateChange((_event, session) => {
+        if (session) {
+          if (dashboardView.classList.contains("hidden")) {
+            showSignedInState(session);
+          }
+        } else {
+          showSignedOutState();
+        }
+      });
+    }
+
+    bootstrap();
+  </script>
+</body>
+
+</html>
