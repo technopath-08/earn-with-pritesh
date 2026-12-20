@@ -18,7 +18,7 @@
 
 ## Overview
 
-**Earn with Pritesh** combines a public-facing mentorship showcase with a lightweight internal CRM. Visitors can explore cohort stories and submit inquiries, while authenticated operators can manage incoming leads through a dedicated pipeline; all built with zero heavy frontend frameworks and deployed on **Netlify**.
+**Earn with Pritesh** combines a public-facing mentorship showcase with a lightweight internal CRM. Visitors can explore cohort stories and submit inquiries, while authenticated operators can manage incoming leads through a dedicated pipeline, all built with zero heavy frontend frameworks and deployed on **Netlify**. Originally created during the first year of my MCA while working part-time as a digital network marketer with Forever Living Products, it solved a real day-to-day need for organizing mentorship inquiries and follow-ups.
 
 ## Features
 
