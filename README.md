@@ -10,8 +10,6 @@ Personal mentorship platform and lightweight CRM dashboard built with HTML, CSS,
 ### Authenticated CRM Dashboard
 ![Earn with Pritesh Operator Dashboard](assets/images/dashboard-preview.png)
 
-*(Update the image paths above to match your actual filenames inside `assets/images/`.)*
-
 ## Overview
 
 Earn with Pritesh combines a public-facing mentorship showcase with an internal lead-management CRM, built with zero frontend frameworks and deployed on Netlify.
